@@ -1,4 +1,5 @@
 <?php
+  require_once 'functions.php';
 
   $featuredCourses = [
     [
@@ -113,6 +114,66 @@
       <p>From Beginner To Job-Ready, We Guide Your Complete Journey With Skills, Projects, And Career Support.</p>
     </div>
 
+    <!-- All courses: one foreach instead of three copied blocks -->
+    <?php foreach ($featuredCourses as $index => $course): ?>
+      <section class="main-container">
+        <article class="container">
+          <div class="counter-number"><?= sprintf("%02d", $index + 1) ?></div>
+
+          <video width="400" height="240" controls poster="<?= $course["poster"] ?>" aria-label="<?= $course["alt"] ?>">
+            <source src="<?= $course["video"] ?>" type="video/mp4">
+            your browser does not support video playback.
+          </video>
+
+          <div class="course-content">
+            <h2 class="course-title"><?= $course["title"] ?></h2>
+            <p class="course-description"><?= $course["description"] ?></p>
+            <span class="course-level"><?= $course["category"]["Level"] ?></span>
+            <span class="course-length"><?= $course["category"]["Length"] ?></span>
+          </div>
+        </article>
+      </section>
+    <?php endforeach; ?>
+
+    <!-- Task 3.1: array_filter (through getCoursesByLevel) -->
+    <div class="course-section">
+      <h2><span class="highlight">Beginner</span> Courses</h2>
+      <p>New to coding? Start with these.</p>
+    </div>
+
+    <?php foreach (array_values($beginnerCourses) as $index => $course): ?>
+      <section class="main-container">
+        <article class="container">
+          <div class="counter-number"><?= sprintf("%02d", $index + 1) ?></div>
+
+          <video width="400" height="240" controls poster="<?= $course["poster"] ?>" aria-label="<?= $course["alt"] ?>">
+            <source src="<?= $course["video"] ?>" type="video/mp4">
+            your browser does not support video playback.
+          </video>
+
+          <div class="course-content">
+            <h2 class="course-title"><?= $course["title"] ?></h2>
+            <p class="course-description"><?= $course["description"] ?></p>
+            <span class="course-level"><?= $course["category"]["Level"] ?></span>
+            <span class="course-length"><?= $course["category"]["Length"] ?></span>
+          </div>
+        </article>
+      </section>
+    <?php endforeach; ?>
+
+    <!-- Task 3.2: array_map (through getCourseSummaries) -->
+    <div class="course-section">
+      <h2>Course <span class="highlight">at a glance</span></h2>
+    </div>
+
+    <ul class="course-summary">
+      <?php foreach ($courseSummaries as $summary): ?>
+        <li><?= $summary ?></li>
+      <?php endforeach; ?>
+    </ul>
+
+    <!-- Task 3.3: array_reduce (through getTotalWeeks) -->
+    <p class="total-study-time">Total study time: <?= formatDuration($totalWeeks) ?></p>
 
   </section>
 
