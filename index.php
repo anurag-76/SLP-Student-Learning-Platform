@@ -37,6 +37,10 @@
     ]
   ];
 
+  //functions
+  $beginnerCourses = getCoursesByLevel($featuredCourses, "Beginner");
+  $courseSummaries = getCourseSummaries($featuredCourses);
+  $totalWeeks = getTotalWeeks($featuredCourses);
 ?>
 <!DOCTYPE html>
 <html lang="en">
