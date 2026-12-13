@@ -118,7 +118,7 @@
       <p>From Beginner To Job-Ready, We Guide Your Complete Journey With Skills, Projects, And Career Support.</p>
     </div>
 
-    <!-- All courses: one foreach instead of three copied blocks -->
+    
     <?php foreach ($featuredCourses as $index => $course): ?>
       <section class="main-container">
         <article class="container">
@@ -139,7 +139,7 @@
       </section>
     <?php endforeach; ?>
 
-    <!-- Task 3.1: array_filter (through getCoursesByLevel) -->
+    <!-- array_filter (through getCoursesByLevel) -->
     <div class="course-section">
       <h2><span class="highlight">Beginner</span> Courses</h2>
       <p>New to coding? Start with these.</p>
@@ -165,7 +165,7 @@
       </section>
     <?php endforeach; ?>
 
-    <!-- Task 3.2: array_map (through getCourseSummaries) -->
+    <!-- array_map (through getCourseSummaries) -->
     <div class="course-section">
       <h2>Course <span class="highlight">at a glance</span></h2>
     </div>
@@ -176,7 +176,7 @@
       <?php endforeach; ?>
     </ul>
 
-    <!-- Task 3.3: array_reduce (through getTotalWeeks) -->
+    <!-- array_reduce (through getTotalWeeks) -->
     <p class="total-study-time">Total study time: <?= formatDuration($totalWeeks) ?></p>
 
   </section>
